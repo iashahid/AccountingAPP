@@ -56,8 +56,8 @@ th { background:#eee; }
 <h2>Invoice Details</h2>
 <div class="grid">
 <input type="date" id="invoiceDate">
-<input id="invoiceNumber" placeholder="Invoice Number" readonly>
-<input id="referenceNumber" placeholder="Reference Number" readonly>
+<input id="invoiceNumber" placeholder="Invoice Number">
+<input id="referenceNumber" placeholder="Reference Number">
 <input id="paymentTerms" value="14" placeholder="Payment Terms">
 <input id="lateInterest" value="6" placeholder="Late Interest %">
 </div>
@@ -106,7 +106,7 @@ function generateInvoiceNumber() {
 }
 
 function generateReferenceNumber() {
-    return `REF-${Date.now().toString().slice(-6)}`;
+    return `REF-123`;
 }
 
 function setAutoNumbers() {
