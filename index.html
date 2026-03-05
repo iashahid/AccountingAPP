@@ -161,6 +161,7 @@ function calculateTotals(){
 // =======================
 // GENERATE INVOICE
 // =======================
+
 function generateInvoice(){
     let rows = document.querySelectorAll("#servicesTable tbody tr");
     let total = 0;
@@ -169,32 +170,81 @@ function generateInvoice(){
     <div class="invoice-header-title">INVOICE</div>
 
     <div class="invoice-top-row">
+
         <div class="left info-block">
-            <div>Name: ${userName.value}</div>
-            <div>Address: ${userAddress.value}</div>
-            <div>IBAN: ${userIban.value}</div>
-            <div>Business ID: ${userBusinessId.value}</div>
+            <strong>User</strong>
+            <div class="info-row">
+                <div class="info-label">Name:</div>
+                <div>${userName.value}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Address:</div>
+                <div>${userAddress.value}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">IBAN:</div>
+                <div>${userIban.value}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Business ID:</div>
+                <div>${userBusinessId.value}</div>
+            </div>
         </div>
-        <div class="right">
-            Date: ${invoiceDate.value}<br>
-            Invoice No: ${invoiceNumber.value}<br>
-            Reference No: ${referenceNumber.value}<br>
-            Payment Terms: ${paymentTerms.value} days<br>
-            Late Interest: ${lateInterest.value}%
+
+        <div class="right info-block">
+            <!-- <strong>Invoice Details</strong> -->
+            <div class="info-row">
+                <div class="info-label">Date:</div>
+                <div>${invoiceDate.value}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Invoice No:</div>
+                <div>${invoiceNumber.value}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Reference No:</div>
+                <div>${referenceNumber.value}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Payment Terms:</div>
+                <div>${paymentTerms.value} days</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Late Interest:</div>
+                <div>${lateInterest.value}%</div>
+            </div>
         </div>
+
     </div>
 
-    <div>
-        <strong>Client:</strong><br>
-        ${clientName.value}<br>
-        ${clientAddress.value}<br>
-        ${clientBusinessId.value}
+    <div class="invoice-top-row">
+
+        <div class="left info-block">
+            <strong>Client</strong>
+            <div class="info-row">
+                <div class="info-label">Name:</div>
+                <div>${clientName.value}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Address:</div>
+                <div>${clientAddress.value}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Business ID:</div>
+                <div>${clientBusinessId.value}</div>
+            </div>
+        </div>
+
     </div>
 
     <table class="invoice-table">
-    <tr>
-        <th>Description</th><th>Qty</th><th>Price</th><th>VAT %</th><th>Total</th>
-    </tr>
+        <tr>
+            <th>Description</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>VAT %</th>
+            <th>Total</th>
+        </tr>
     `;
 
     rows.forEach(row=>{
@@ -217,11 +267,13 @@ function generateInvoice(){
 
     html += `
     </table>
+
     <div class="total-box">Total: €${total.toFixed(2)}</div>
     `;
 
     document.getElementById("invoicePreview").innerHTML = html;
 }
+
 
 // =======================
 // PDF DOWNLOAD
